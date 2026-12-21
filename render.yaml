@@ -1,0 +1,31 @@
+# One-click setup on render.com. See docs/DEPLOYMENT.md.
+databases:
+  - name: hoofix-db
+    plan: basic-256mb
+    region: frankfurt
+    databaseName: hoofix
+    ipAllowList: [] # only reachable from the web service
+services:
+  - type: web
+    name: hoofix
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: hoofix-db, property: connectionString }
+      - { key: DEMO_MODE, value: "true" } # sample people and pretend payments; set to "false" for real customers
+      - { key: PLATFORM_FEE_PERCENT, value: "10" }
+      - { key: PUBLIC_FEE_PERCENT, value: "10" }
+      - { key: TRUST_PROXY_HOPS, value: "1" }
+      # Asked for when you set it up. Leave any you don't have yet blank.
+      - { key: PUBLIC_URL, sync: false }
+      - { key: PUBLIC_SITE_URL, sync: false }
+      - { key: ADMIN_PHONES, sync: false }
+      - { key: SUPPORT_EMAIL, sync: false }
+      - { key: PUBLIC_SUPPORT_EMAIL, sync: false }
+      - { key: PUBLIC_COMPANY, sync: false }
+      - { key: TERMII_API_KEY, sync: false }
+      - { key: TERMII_SENDER_ID, sync: false }
+      - { key: PAYSTACK_SECRET_KEY, sync: false }

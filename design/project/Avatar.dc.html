@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixer portrait</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{ size }}; height: {{ size }}; border-radius: 28%; overflow: hidden; flex: none; background: {{ p.bg }}">
+<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true" style="display: block">
+<path d="{{ p.backPath }}" fill="{{ p.hair }}"></path>
+<path d="M8 82c0-19 13-27 32-27s32 8 32 27z" fill="{{ p.shirt }}"></path>
+<path d="M33 44h14v13c-2 5-12 5-14 0z" fill="{{ p.shade }}"></path>
+<ellipse cx="40" cy="34" rx="14.500" ry="17" fill="{{ p.skin }}"></ellipse>
+<circle cx="25.500" cy="36" r="3" fill="{{ p.shade }}"></circle><circle cx="54.500" cy="36" r="3" fill="{{ p.shade }}"></circle>
+<circle cx="34.500" cy="34" r="1.700" fill="#1E1420"></circle><circle cx="45.500" cy="34" r="1.700" fill="#1E1420"></circle>
+<path d="M34.500 41.500c2.500 3.500 8.500 3.500 11 0" fill="none" stroke="#1E1420" stroke-width="1.800" stroke-linecap="round"></path>
+<path d="{{ p.frontPath }}" fill="{{ p.top }}"></path>
+</svg></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"p":{"editor":null},"size":{"editor":null},"$preview":{"width":80,"height":80}}'>
+class Component extends DCLogic {
+renderVals() {
+const B = { afro: 'M40 5c15 0 24 10 23 24S53 49 40 49 16 43 17 29 25 5 40 5z', bun: 'M40 1a9 9 0 1 1 0 18 9 9 0 0 1 0-18z', long: 'M22 60V30c0-13 8-19 18-19s18 6 18 19v30z' };
+const S = 'M25 33c-2-15 6-21 15-21s17 6 15 21c-3-8-8-10-15-10s-12 2-15 10z';
+const F = { short: S, afro: S, bun: S, long: S, hard: 'M24 27c0-12 7-18 16-18s16 6 16 18h4v4.500H20V27z', cap: 'M25 25c0-11 6-16 15-16s15 5 15 16l10 1.500v3H25z', wrap: 'M24 30C20 14 29 5 42 5s20 10 14 25c-4-6-9-8-16-8s-12 2-16 8z', kufi: 'M26 27V17c0-4 6-6 14-6s14 2 14 6v10c-4-2.500-9-3.500-14-3.500S30 24.500 26 27z' };
+const q = this.props.p || {}; const k = q.k || 'hard';
+const skins = [['#7A4A2E', '#643A22'], ['#5B3522', '#472817'], ['#96603D', '#7C4D2F']][q.s || 0];
+const own = k === 'hard' || k === 'cap' || k === 'wrap' || k === 'kufi';
+return { size: this.props.size || '80px', p: { bg: q.bg || '#FFD3BA', shirt: q.sh || '#3A1236', skin: skins[0], shade: skins[1], hair: '#24151A', backPath: B[k] || 'M0 0', frontPath: F[k], top: own ? (q.t || '#FF6B2C') : '#24151A' } };
+}
+}
+</script>
+</body>
+</html>

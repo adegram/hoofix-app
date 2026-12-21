@@ -1,0 +1,10 @@
+---
+import Page from '../layouts/Page.astro'; import '../admin.css'; import Logo from '../layouts/Logo.astro';
+const tabs = [['fixers', 'Profiles to check'], ['withdrawals', 'Withdrawals'], ['reports', 'Reports'], ['refunds', 'Refunds'], ['jobs', 'Jobs'], ['people', 'Live Fixers']];
+---
+<Page title="Hoofix team" description="Team area" plain noindex>
+<div id="in" class="w sec" style="max-width: 460px"><Logo /><h1 style="font-size: 44px; margin: 28px 0 24px">Team sign-in</h1><form class="form" id="f"><label>Phone number<input name="phone" type="tel" autocomplete="tel" required /></label><label data-code hidden>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" /></label><button class="btn">Send me a code</button><p class="note" role="status"></p></form></div>
+<div id="app" hidden><header><div class="w"><Logo size={28} /><button class="btn soft sm" id="out">Log out</button></div></header><div class="w"><div id="stats"></div><div class="tabs" role="tablist">{tabs.map(([k, t]) => <button role="tab" data-tab={k} aria-selected="false">{t}<i hidden></i></button>)}</div><p class="note" role="status" id="note"></p><div id="list" role="tabpanel"></div></div></div>
+<dialog id="ask"><form method="dialog" class="form"><h3></h3><p></p><textarea rows="3" aria-label="Reason"></textarea><div class="row"><button class="btn sm" value="yes"></button><button class="btn soft sm" value="no" formnovalidate>Go back</button></div></form></dialog>
+</Page>
+<script src="../scripts/admin.ts"></script>

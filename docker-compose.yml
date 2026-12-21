@@ -1,0 +1,13 @@
+# Hoofix and its database on one computer: docker compose up --build, then open http://localhost:8080
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: hoofix, POSTGRES_PASSWORD: hoofix, POSTGRES_DB: hoofix }
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U hoofix"], interval: 5s, retries: 10 }
+  web:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8080:8080"]
+    environment: { DATABASE_URL: "postgres://hoofix:hoofix@db:5432/hoofix", PUBLIC_URL: "http://localhost:8080", DEMO_MODE: "true" }
+volumes: { db: {} }

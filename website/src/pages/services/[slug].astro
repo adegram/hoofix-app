@@ -1,0 +1,10 @@
+---
+import Page from '../../layouts/Page.astro'; import { look, naira, trades } from '../../site';
+export function getStaticPaths() { return trades.map((t) => ({ params: { slug: look[t.key].slug }, props: { key: t.key } })); }
+const t = trades.find((x) => x.key === Astro.props.key)!, l = look[t.key];
+---
+<Page title={`${t.plural} near you | Hoofix`} description={`Find ${t.plural} near you, compare prices and ratings, and book in minutes with Hoofix.`}>
+<section style={`background:${l.bg};color:${l.fg}`}><div class="w split"><div class="stack" style="padding-block: clamp(56px, 8vw, 120px)"><h1 style="font-size: clamp(46px, 6.6vw, 88px)">{t.plural} near you</h1><p style={`color:${l.sub}; font-size: 20px; max-width: 44ch`}>{l.intro}</p><a class="btn" style={l.bg === '#FF6B2C' ? 'background: var(--ink); color: #fff' : ''} href="/#download">Book in the app</a></div>{l.room && <img src={`/rooms/${l.room}.svg`} alt="" width="300" height="300" style="align-self: flex-end; width: 100%; max-height: 560px; object-fit: contain; object-position: bottom" />}</div></section>
+<section class="w sec split" style="align-items: flex-start"><div><h2>What it usually costs</h2><p class="lead" style="margin-top: 16px; max-width: 34ch">Starting prices to help you plan. Each Fixer sets their own, and you agree on the figure before they come.</p></div><div style="flex-grow: 1.4">{t.services.map((s) => <div class="price"><span>{s.name}</span><b>from {naira(s.price)}</b></div>)}</div></section>
+<section class="dark"><div class="w sec stack"><h2>Rather name your own price?</h2><p class="lead" style="max-width: 48ch">Post the job, say what you’d like to pay, and let {t.plural} nearby answer.</p><a class="btn" href="/#download">Post a job</a></div></section>
+</Page>

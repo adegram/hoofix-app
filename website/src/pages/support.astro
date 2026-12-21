@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro'; import { SITE } from '../site';
+---
+<Page title="Support | Hoofix" description="Get help with a job, a payment or your account."><section class="w sec"><div class="doc"><h1>How can we help?</h1>
+<p>If you’re in danger or someone is hurt, call 112 first.</p>
+<h2>Something went wrong with a job</h2><p>Open the job in the app and tap “Report a problem”. Tell us what happened and our team will look into it. The other person won’t be told it was you.</p>
+<h2>I paid but the job still says unpaid</h2><p>Bank transfers can take a few minutes. Pull down on the job to refresh it. If the money left your account and the job is still open after an hour, report it from the job.</p>
+<h2>The Fixer came, but I don’t want to go ahead</h2><p>On the job, tap “I’m not going ahead with this job”. You’ll pay their visit fee and nothing else. If the person at your door doesn’t match the photo and name in the app, don’t share your code. Cancel the job and report it.</p>
+<h2>My Fixer profile is still being checked</h2><p>We look at every ID by hand. If something needs changing, the app tells you what it is.</p>
+<h2>Block someone</h2><p>Open their profile or your chat, tap the flag, then tap “Block”.</p>
+{SITE.email && <><h2>Write to us</h2><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></>}
+</div></section></Page>

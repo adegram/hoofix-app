@@ -1,0 +1,38 @@
+import { makeApi, phoneForm } from './api';
+const $ = (id: string) => document.getElementById(id)!, KEY = 'hoofix.team';
+let token = sessionStorage.getItem(KEY), tab = 'fixers'; const api = makeApi(() => token);
+const naira = (n: number) => '₦' + n.toLocaleString('en-NG'), when = (v: string) => new Date(v).toLocaleString('en-NG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Lagos' });
+type Kid = Node | string | null | false | undefined;
+/** Everything typed by users goes in as text, never as HTML. */
+const el = (tag: string, props: Record<string, any> = {}, ...kids: Kid[]) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean) as (Node | string)[]); return e; };
+const p = (t: string, className = '') => el('p', { className }, t);
+const note = (t: string) => { $('note').textContent = t; };
+const btn = (t: string, go: () => Promise<unknown>, soft = false) => el('button', { className: 'btn sm' + (soft ? ' soft' : ''), onclick: async (e: Event) => { const b = e.currentTarget as HTMLButtonElement; b.disabled = true; try { if ((await go()) !== false) await show(); } catch (err) { note((err as Error).message); } finally { b.disabled = false; } } }, t);
+/** Asks before anything that can't be taken back. Returns the reason, or null if they backed out. */
+const sure = (title: string, body: string, yes: string, reason = false) => new Promise<string | null>((done) => { const d = $('ask') as HTMLDialogElement, t = d.querySelector('textarea')!; d.querySelector('h3')!.textContent = title; d.querySelector('p')!.textContent = body; d.querySelector('button')!.textContent = yes; t.hidden = !reason; t.required = reason; t.minLength = 5; t.value = ''; d.returnValue = 'no'; d.onclose = () => done(d.returnValue === 'yes' ? t.value || 'ok' : null); d.showModal(); });
+const img = (id: string, label: string) => { const i = el('img', { alt: label }) as HTMLImageElement; void fetch('/api/files/' + id, { headers: { authorization: 'Bearer ' + token } }).then((r) => r.blob()).then((b) => { i.src = URL.createObjectURL(b); i.onclick = () => { const d = el('dialog', { onclick: () => d.close(), onclose: () => d.remove() }, el('img', { src: i.src, alt: label })) as HTMLDialogElement; document.body.append(d); d.showModal(); }; }); return el('figure', {}, i, label); };
+const hold = (id: string, name: string, on: boolean) => btn(on ? 'Put on hold' : 'Lift hold', async () => { if (on && !(await sure(`Put ${name} on hold?`, 'They’ll be signed out and can’t use Hoofix until you lift it.', 'Put on hold'))) return false; await api(`/admin/users/${id}/suspend`, 'POST', { on }); }, true);
+const item = (body: Kid[], ...rest: Kid[]) => el('div', { className: 'item' }, el('div', {}, ...body), ...rest);
+
+const views: Record<string, () => Promise<Node[]>> = {
+  fixers: async () => (await api('/admin/fixers?status=pending')).map((f: any) => item([el('b', {}, f.name), p(`${f.trade}, ${f.area}`), p(`${f.phone}. Visit fee ${naira(f.visitFee)}. Sent ${when(f.at)}`, 'sub'), f.bio && p(f.bio)], el('div', { className: 'shots' }, f.idFile && img(f.idFile, 'ID'), f.face && img(f.face, 'Their photo'), ...f.work.map((w: string, i: number) => img(w, `Work ${i + 1}`))),
+    el('div', { className: 'row' }, btn('Approve', () => api(`/admin/fixers/${f.id}/approve`, 'POST', {})), btn('Send back', async () => { const reason = await sure(`Send ${f.name}’s profile back?`, 'Tell them what to change. They’ll see this message.', 'Send back', true); if (!reason) return false; await api(`/admin/fixers/${f.id}/reject`, 'POST', { reason }); }, true)))),
+  withdrawals: async () => (await api('/admin/withdrawals')).map((w: any) => item([el('b', {}, naira(w.amount)), p(`${w.bank}, ${w.number}, ${w.name}`), p(`${w.fixer}, ${w.phone}. Asked ${when(w.at)}`, 'sub')], w.status === 'pending' ? el('div', { className: 'row' }, btn('I’ve sent it', async () => { if (!(await sure(`Did you send ${naira(w.amount)}?`, `To ${w.name}, ${w.bank}, ${w.number}. This tells ${w.fixer} the money is on its way.`, 'Yes, it’s sent'))) return false; await api(`/admin/withdrawals/${w.id}/paid`, 'POST', {}); }), btn('Return to balance', () => api(`/admin/withdrawals/${w.id}/rejected`, 'POST', {}), true)) : p(w.status === 'paid' ? 'Sent' : 'Returned', 'state'))),
+  reports: async () => (await api('/admin/reports')).map((r: any) => item([el('b', {}, `About ${r.about}`), p(r.reason), p(`${r.aboutPhone ?? 'Deleted account'}. Reported by ${r.by}, ${r.byPhone ?? 'deleted account'}, ${when(r.at)}`, 'sub')], el('div', { className: 'row' }, r.status === 'open' ? btn('Mark as handled', () => api(`/admin/reports/${r.id}/close`, 'POST', {})) : p('Handled', 'state'), hold(r.userId, r.about, !r.suspended)))),
+  refunds: async () => (await api('/admin/refunds')).map((r: any) => item([el('b', {}, naira(r.amount)), p(`${r.client}, ${r.phone ?? 'deleted account'}`), p(`Reference ${r.reference}, ${when(r.at)}. Refund this in your Paystack dashboard.`, 'sub')])),
+  jobs: async () => (await api('/admin/jobs')).map((j: any) => item([el('b', {}, j.description), p(`${j.trade}, ${j.area}, ${naira(j.price)}`), p(`Client ${j.client}${j.clientPhone ? ', ' + j.clientPhone : ''}. ${j.fixer ? `Fixer ${j.fixer}${j.fixerPhone ? ', ' + j.fixerPhone : ''}. ` : ''}${when(j.at)}`, 'sub')], p(j.status.replace('_', ' '), 'state'), ['open', 'booked', 'on_way', 'arrived', 'working', 'finished'].includes(j.status) && btn('Cancel job', async () => { const reason = await sure('Cancel this job?', 'Both people will be told, with your reason.', 'Cancel job', true); if (!reason) return false; await api(`/admin/jobs/${j.id}/cancel`, 'POST', { reason }); }, true))),
+  people: async () => (await api('/admin/fixers?status=approved')).map((f: any) => item([el('b', {}, f.name), p(`${f.trade}, ${f.area}, ${f.jobs} jobs`), p(f.phone, 'sub')], hold(f.id, f.name, !f.suspended))),
+};
+const EMPTY: Record<string, string> = { fixers: 'No profiles waiting.', withdrawals: 'No withdrawals yet.', reports: 'No reports.', refunds: 'No refunds to make.', jobs: 'No jobs yet.', people: 'No live Fixers yet.' };
+async function show() {
+  note(''); const now = tab, s = await api('/admin/stats');
+  $('stats').replaceChildren(...[[naira(s.value), 'paid for jobs'], [naira(s.fees), 'Hoofix fees'], [s.paid, 'jobs finished'], [s.users, 'people'], [s.fixers, 'live Fixers'], [s.online, 'online now']].map(([a, b]) => el('div', {}, el('b', {}, String(a)), String(b))));
+  const n: Record<string, number> = { fixers: s.pending, withdrawals: s.withdrawals, reports: s.reports, refunds: s.refunds };
+  document.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => { b.setAttribute('aria-selected', String(b.dataset.tab === tab)); const i = b.querySelector('i')!; i.hidden = !n[b.dataset.tab!]; i.textContent = String(n[b.dataset.tab!] ?? ''); });
+  const rows = await views[now](); if (now === tab) $('list').replaceChildren(...(rows.length ? rows : [p(EMPTY[now], 'sub')]));
+}
+const open = async () => { try { await show(); $('in').hidden = true; $('app').hidden = false; } catch (e) { token = null; sessionStorage.removeItem(KEY); throw e; } };
+document.querySelectorAll<HTMLElement>('[data-tab]').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab!; void show().catch((e) => note(e.message)); }));
+$('out').addEventListener('click', async () => { await api('/auth/logout', 'POST', {}).catch(() => {}); sessionStorage.removeItem(KEY); location.reload(); });
+phoneForm($('f') as HTMLFormElement, async (t) => { token = t; sessionStorage.setItem(KEY, t); await open(); });
+if (token) void open().catch(() => {});

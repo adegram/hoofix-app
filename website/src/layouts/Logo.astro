@@ -1,0 +1,4 @@
+---
+const { size = 34 } = Astro.props; const d = 'M7.2 1.8h9.6L22.5 12l-5.7 10.2H7.2L1.5 12zM12 6.8a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4z';
+---
+<a class="logo" href="/" aria-label="Hoofix home" style={`--s:${size}px`}>h<span aria-hidden="true">{[0, 1].map(() => <svg viewBox="0 0 24 24"><path fill="#FF6B2C" fill-rule="evenodd" d={d} /></svg>)}</span>fix</a>

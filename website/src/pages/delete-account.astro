@@ -1,0 +1,12 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Delete your account | Hoofix" description="Delete your Hoofix account and your information."><section class="w sec"><div class="doc"><h1>Delete your account</h1><p>You can do this in the app under Account, then “Privacy and your data”. If you no longer have the app, use this form.</p><p>We remove your name, phone number, photos, ID, messages and addresses straight away. We keep payment records without those details. This can’t be undone.</p>
+<form class="form" id="f" style="margin-top: 32px"><label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="0801 555 0142" /></label><label data-code hidden>Code from our text<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" /></label><button class="btn">Send me a code</button><p class="note" role="status"></p></form>
+<div id="sure" hidden style="margin-top: 32px"><p><b>Delete <span id="who"></span>’s account for good?</b></p><div class="row"><button class="btn ink" id="yes">Delete for good</button><a class="btn soft" href="/">Keep my account</a></div><p class="note" role="status" id="out"></p></div></div></section></Page>
+<script>
+import { makeApi, phoneForm, ApiError } from '../scripts/api';
+let token = '', give = false; const api = makeApi(() => token), $ = (id: string) => document.getElementById(id)!;
+phoneForm($('f') as HTMLFormElement, (t, me) => { token = t; $('who').textContent = me.name || me.phone; $('f').hidden = true; $('sure').hidden = false; $('yes').focus(); });
+$('yes').addEventListener('click', async () => { const b = $('yes') as HTMLButtonElement; b.disabled = true; try { await api('/me', 'DELETE', { forfeit: give }); $('sure').innerHTML = '<p><b>Your account is deleted.</b></p>'; } catch (e) { $('out').textContent = (e as Error).message; if ((e as ApiError).code === 'balance') { give = true; b.textContent = 'Delete and give up my balance'; } b.disabled = false; } });
+</script>

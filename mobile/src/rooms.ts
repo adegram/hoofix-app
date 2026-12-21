@@ -1,0 +1,1 @@
+export const ROOMS: Record<string, number> = { electric: require('@assets/rooms/electric.png'), hair: require('@assets/rooms/hair.png'), painter: require('@assets/rooms/painter.png'), carpenter: require('@assets/rooms/carpenter.png'), plumber: require('@assets/rooms/plumber.png'), ac: require('@assets/rooms/ac.png') };

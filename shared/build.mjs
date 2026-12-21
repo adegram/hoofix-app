@@ -1,0 +1,18 @@
+// One source for trades and areas. Run `node shared/build.mjs` after editing; it copies the result into each app.
+import fs from 'node:fs';
+const T = (key, name, plural, short, tint, base, hint, services, icon) => ({ key, name, plural, short, tint, base, hint, services: services.map(([n, p]) => ({ name: n, price: p })), icon });
+const trades = [
+T('electric','Electrician','Electricians','Electrician','#FFE3D4',8000,'Two sockets in the kitchen stopped working',[['Repair a socket or switch',6000],['Install a ceiling fan',8500],['Check all the wiring',15000]],'M13 2 5 14h6l-1 8 8-12h-6z'),
+T('hair','Hairdresser','Hairdressers','Hair','#FBD9E1',15000,'Knotless braids, medium, waist length',[['Knotless braids',18000],['Wash and set',6000],['Wig install',10000]],'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'),
+T('carpenter','Carpenter','Carpenters','Carpenter','#F6DEC6',12000,'The wardrobe door came off its hinge',[['Repair a door or hinge',7000],['Assemble a bed or wardrobe',14000],['Build a shelf',20000]],'M13.5 9.5 6 20l-3-2.5L11 8M8.5 7 13 3l7 3.5-1.5 4-4-1.5z'),
+T('painter','Painter','Painters','Painter','#E6DAF5',25000,'Paint one bedroom, white',[['Paint one room',25000],['Paint a gate',15000],['Repair and repaint a wall',12000]],'M4 3h13v6H4zM17 6h3v5h-9v3M9.5 14h3v7h-3z'),
+T('plumber','Plumber','Plumbers','Plumber','#D5ECEA',7000,'The kitchen tap won’t stop dripping',[['Fix a leaking tap',5000],['Unblock a sink or drain',7500],['Install a toilet',18000]],'M4 10h9a5 5 0 0 1 5 5v2h-4v-2a1 1 0 0 0-1-1H4zM9 10V6M5.5 6h7M16 20.5v.5'),
+T('ac','AC repairer','AC repairers','AC repair','#D9E3F8',10000,'The AC runs but the air isn’t cold',[['Service one AC',8000],['Refill gas',16000],['Install a new unit',25000]],'M3 5h18v8H3zM7 10h10M8 16v3M12 16v4M16 16v3'),
+T('tailor','Tailor','Tailors','Tailor','#FFE9BF',9000,'Take in two pairs of trousers',[['Adjust a dress or trousers',4000],['Sew a simple gown',15000],['Sew native wear',22000]],'M6 3h12M6 21h12M8 3v18M16 3v18M8 8h8M8 12h8M8 16h8'),
+T('tiler','Tiler','Tilers','Tiler','#E3EBD3',20000,'Replace five broken floor tiles',[['Replace broken tiles',10000],['Tile a bathroom',45000],['Regrout a floor',14000]],'M3 5h18v14H3zM3 9.7h18M3 14.3h18M12 5v4.7M8 9.7v4.6M16 9.7v4.6M12 14.3V19'),
+];
+// Approximate centre points, used when someone doesn't share their exact location.
+const areas = [['Yaba, Lagos',6.5095,3.3711],['Surulere, Lagos',6.5010,3.3581],['Ikeja, Lagos',6.6018,3.3515],['Lekki, Lagos',6.4478,3.4723],['Victoria Island, Lagos',6.4281,3.4219],['Ikoyi, Lagos',6.4549,3.4346],['Ajah, Lagos',6.4698,3.5852],['Gbagada, Lagos',6.5535,3.3891],['Maryland, Lagos',6.5720,3.3670],['Ogba, Lagos',6.6300,3.3400],['Agege, Lagos',6.6180,3.3209],['Festac, Lagos',6.4660,3.2830],['Ikorodu, Lagos',6.6194,3.5105],['Oshodi, Lagos',6.5550,3.3430],['Apapa, Lagos',6.4489,3.3590],['Alimosho, Lagos',6.6106,3.2958],['Wuse, Abuja',9.0765,7.4700],['Garki, Abuja',9.0300,7.4900],['Gwarinpa, Abuja',9.1100,7.4100],['Kubwa, Abuja',9.1550,7.3220],['Bodija, Ibadan',7.4350,3.9140],['Challenge, Ibadan',7.3510,3.8790],['GRA, Port Harcourt',4.8190,7.0060],['Rumuola, Port Harcourt',4.8330,7.0050]].map(([name,lat,lng])=>({name,lat,lng}));
+const out = JSON.stringify({ trades, areas }, null, 1) + '\n';
+for (const f of ['../server/src/catalog.json','../mobile/src/catalog.json','../website/src/catalog.json']) { const u = new URL(f, import.meta.url); fs.mkdirSync(new URL('.', u), { recursive: true }); fs.writeFileSync(u, out); }
+console.log('catalog written:', trades.length, 'trades,', areas.length, 'areas');

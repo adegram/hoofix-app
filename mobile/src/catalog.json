@@ -1,0 +1,318 @@
+{
+ "trades": [
+  {
+   "key": "electric",
+   "name": "Electrician",
+   "plural": "Electricians",
+   "short": "Electrician",
+   "tint": "#FFE3D4",
+   "base": 8000,
+   "hint": "Two sockets in the kitchen stopped working",
+   "services": [
+    {
+     "name": "Repair a socket or switch",
+     "price": 6000
+    },
+    {
+     "name": "Install a ceiling fan",
+     "price": 8500
+    },
+    {
+     "name": "Check all the wiring",
+     "price": 15000
+    }
+   ],
+   "icon": "M13 2 5 14h6l-1 8 8-12h-6z"
+  },
+  {
+   "key": "hair",
+   "name": "Hairdresser",
+   "plural": "Hairdressers",
+   "short": "Hair",
+   "tint": "#FBD9E1",
+   "base": 15000,
+   "hint": "Knotless braids, medium, waist length",
+   "services": [
+    {
+     "name": "Knotless braids",
+     "price": 18000
+    },
+    {
+     "name": "Wash and set",
+     "price": 6000
+    },
+    {
+     "name": "Wig install",
+     "price": 10000
+    }
+   ],
+   "icon": "M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"
+  },
+  {
+   "key": "carpenter",
+   "name": "Carpenter",
+   "plural": "Carpenters",
+   "short": "Carpenter",
+   "tint": "#F6DEC6",
+   "base": 12000,
+   "hint": "The wardrobe door came off its hinge",
+   "services": [
+    {
+     "name": "Repair a door or hinge",
+     "price": 7000
+    },
+    {
+     "name": "Assemble a bed or wardrobe",
+     "price": 14000
+    },
+    {
+     "name": "Build a shelf",
+     "price": 20000
+    }
+   ],
+   "icon": "M13.5 9.5 6 20l-3-2.5L11 8M8.5 7 13 3l7 3.5-1.5 4-4-1.5z"
+  },
+  {
+   "key": "painter",
+   "name": "Painter",
+   "plural": "Painters",
+   "short": "Painter",
+   "tint": "#E6DAF5",
+   "base": 25000,
+   "hint": "Paint one bedroom, white",
+   "services": [
+    {
+     "name": "Paint one room",
+     "price": 25000
+    },
+    {
+     "name": "Paint a gate",
+     "price": 15000
+    },
+    {
+     "name": "Repair and repaint a wall",
+     "price": 12000
+    }
+   ],
+   "icon": "M4 3h13v6H4zM17 6h3v5h-9v3M9.5 14h3v7h-3z"
+  },
+  {
+   "key": "plumber",
+   "name": "Plumber",
+   "plural": "Plumbers",
+   "short": "Plumber",
+   "tint": "#D5ECEA",
+   "base": 7000,
+   "hint": "The kitchen tap won’t stop dripping",
+   "services": [
+    {
+     "name": "Fix a leaking tap",
+     "price": 5000
+    },
+    {
+     "name": "Unblock a sink or drain",
+     "price": 7500
+    },
+    {
+     "name": "Install a toilet",
+     "price": 18000
+    }
+   ],
+   "icon": "M4 10h9a5 5 0 0 1 5 5v2h-4v-2a1 1 0 0 0-1-1H4zM9 10V6M5.5 6h7M16 20.5v.5"
+  },
+  {
+   "key": "ac",
+   "name": "AC repairer",
+   "plural": "AC repairers",
+   "short": "AC repair",
+   "tint": "#D9E3F8",
+   "base": 10000,
+   "hint": "The AC runs but the air isn’t cold",
+   "services": [
+    {
+     "name": "Service one AC",
+     "price": 8000
+    },
+    {
+     "name": "Refill gas",
+     "price": 16000
+    },
+    {
+     "name": "Install a new unit",
+     "price": 25000
+    }
+   ],
+   "icon": "M3 5h18v8H3zM7 10h10M8 16v3M12 16v4M16 16v3"
+  },
+  {
+   "key": "tailor",
+   "name": "Tailor",
+   "plural": "Tailors",
+   "short": "Tailor",
+   "tint": "#FFE9BF",
+   "base": 9000,
+   "hint": "Take in two pairs of trousers",
+   "services": [
+    {
+     "name": "Adjust a dress or trousers",
+     "price": 4000
+    },
+    {
+     "name": "Sew a simple gown",
+     "price": 15000
+    },
+    {
+     "name": "Sew native wear",
+     "price": 22000
+    }
+   ],
+   "icon": "M6 3h12M6 21h12M8 3v18M16 3v18M8 8h8M8 12h8M8 16h8"
+  },
+  {
+   "key": "tiler",
+   "name": "Tiler",
+   "plural": "Tilers",
+   "short": "Tiler",
+   "tint": "#E3EBD3",
+   "base": 20000,
+   "hint": "Replace five broken floor tiles",
+   "services": [
+    {
+     "name": "Replace broken tiles",
+     "price": 10000
+    },
+    {
+     "name": "Tile a bathroom",
+     "price": 45000
+    },
+    {
+     "name": "Regrout a floor",
+     "price": 14000
+    }
+   ],
+   "icon": "M3 5h18v14H3zM3 9.7h18M3 14.3h18M12 5v4.7M8 9.7v4.6M16 9.7v4.6M12 14.3V19"
+  }
+ ],
+ "areas": [
+  {
+   "name": "Yaba, Lagos",
+   "lat": 6.5095,
+   "lng": 3.3711
+  },
+  {
+   "name": "Surulere, Lagos",
+   "lat": 6.501,
+   "lng": 3.3581
+  },
+  {
+   "name": "Ikeja, Lagos",
+   "lat": 6.6018,
+   "lng": 3.3515
+  },
+  {
+   "name": "Lekki, Lagos",
+   "lat": 6.4478,
+   "lng": 3.4723
+  },
+  {
+   "name": "Victoria Island, Lagos",
+   "lat": 6.4281,
+   "lng": 3.4219
+  },
+  {
+   "name": "Ikoyi, Lagos",
+   "lat": 6.4549,
+   "lng": 3.4346
+  },
+  {
+   "name": "Ajah, Lagos",
+   "lat": 6.4698,
+   "lng": 3.5852
+  },
+  {
+   "name": "Gbagada, Lagos",
+   "lat": 6.5535,
+   "lng": 3.3891
+  },
+  {
+   "name": "Maryland, Lagos",
+   "lat": 6.572,
+   "lng": 3.367
+  },
+  {
+   "name": "Ogba, Lagos",
+   "lat": 6.63,
+   "lng": 3.34
+  },
+  {
+   "name": "Agege, Lagos",
+   "lat": 6.618,
+   "lng": 3.3209
+  },
+  {
+   "name": "Festac, Lagos",
+   "lat": 6.466,
+   "lng": 3.283
+  },
+  {
+   "name": "Ikorodu, Lagos",
+   "lat": 6.6194,
+   "lng": 3.5105
+  },
+  {
+   "name": "Oshodi, Lagos",
+   "lat": 6.555,
+   "lng": 3.343
+  },
+  {
+   "name": "Apapa, Lagos",
+   "lat": 6.4489,
+   "lng": 3.359
+  },
+  {
+   "name": "Alimosho, Lagos",
+   "lat": 6.6106,
+   "lng": 3.2958
+  },
+  {
+   "name": "Wuse, Abuja",
+   "lat": 9.0765,
+   "lng": 7.47
+  },
+  {
+   "name": "Garki, Abuja",
+   "lat": 9.03,
+   "lng": 7.49
+  },
+  {
+   "name": "Gwarinpa, Abuja",
+   "lat": 9.11,
+   "lng": 7.41
+  },
+  {
+   "name": "Kubwa, Abuja",
+   "lat": 9.155,
+   "lng": 7.322
+  },
+  {
+   "name": "Bodija, Ibadan",
+   "lat": 7.435,
+   "lng": 3.914
+  },
+  {
+   "name": "Challenge, Ibadan",
+   "lat": 7.351,
+   "lng": 3.879
+  },
+  {
+   "name": "GRA, Port Harcourt",
+   "lat": 4.819,
+   "lng": 7.006
+  },
+  {
+   "name": "Rumuola, Port Harcourt",
+   "lat": 4.833,
+   "lng": 7.005
+  }
+ ]
+}

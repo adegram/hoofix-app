@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.expo
+**/.astro
+**/.data
+**/.env
+**/.env.*
+.git
+design
+docs
+e2e

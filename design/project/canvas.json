@@ -1,0 +1,239 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T09:41:10.981Z"
+ },
+ "title": "Hoofix app and website prototype",
+ "launch": {
+  "view": "canvas",
+  "page": "try"
+ },
+ "pages": [
+  {
+   "id": "try",
+   "name": "Try it"
+  },
+  {
+   "id": "screens",
+   "name": "All screens"
+  },
+  {
+   "id": "parts",
+   "name": "Drawing parts"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Hoofix app: start here",
+   "page": "try",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "FixerApp.dc.html": {
+   "x": 500,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Fixer side: skip sign-up",
+   "page": "try",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "Website.dc.html": {
+   "x": 1040,
+   "y": 0,
+   "w": 1280,
+   "h": 6560,
+   "title": "Website",
+   "page": "try",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "ScreenRole.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Choose a side",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenHome.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Client home",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenFixer.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Fixer profile",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenPost.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Post a job",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenOffers.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Compare offers",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenTrack.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Track the fixer",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenPay.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Pay",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenSkill.dc.html": {
+   "x": 0,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "Pick a skill",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenJobs.dc.html": {
+   "x": 470,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "Jobs near you",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenRequest.dc.html": {
+   "x": 940,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "Answer a request",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenOnJob.dc.html": {
+   "x": 1410,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "On the job",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "ScreenEarnings.dc.html": {
+   "x": 1880,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "Earnings",
+   "page": "screens",
+   "is_interactive": true,
+   "radius": 36
+  },
+  "Room.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 300,
+   "h": 300,
+   "title": "Trade scene",
+   "page": "parts"
+  },
+  "Avatar.dc.html": {
+   "x": 380,
+   "y": 0,
+   "w": 80,
+   "h": 80,
+   "title": "Portrait",
+   "page": "parts"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "FixerApp.dc.html",
+  "Website.dc.html",
+  "ScreenRole.dc.html",
+  "ScreenHome.dc.html",
+  "ScreenFixer.dc.html",
+  "ScreenPost.dc.html",
+  "ScreenOffers.dc.html",
+  "ScreenTrack.dc.html",
+  "ScreenPay.dc.html",
+  "ScreenSkill.dc.html",
+  "ScreenJobs.dc.html",
+  "ScreenRequest.dc.html",
+  "ScreenOnJob.dc.html",
+  "ScreenEarnings.dc.html",
+  "Room.dc.html",
+  "Avatar.dc.html"
+ ],
+ "notes": {
+  "c1": {
+   "x": 0,
+   "y": -240,
+   "text": "Client side",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "screens"
+  },
+  "c2": {
+   "x": 0,
+   "y": 1000,
+   "text": "Fixer side",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "screens"
+  },
+  "s1": {
+   "x": 0,
+   "y": 920,
+   "w": 390,
+   "text": "Press Play on a phone to use it. People, prices and jobs are samples. Post a job as a Client, then switch to Fixer with the same skill to see your own job arrive.",
+   "page": "try"
+  }
+ },
+ "designSystems": []
+}
