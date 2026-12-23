@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { readApns, readFcm, type Apns, type Fcm } from './push.ts';
 const env = process.env;
 const list = (v?: string) => (v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -17,6 +18,8 @@ export function loadConfig(over: Partial<Config> = {}): Config {
     feePercent: Number(env.PLATFORM_FEE_PERCENT ?? 10),
     termii: env.TERMII_API_KEY ? { key: env.TERMII_API_KEY, base: (env.TERMII_BASE_URL || 'https://api.ng.termii.com').replace(/\/$/, ''), sender: env.TERMII_SENDER_ID || '', channel: env.TERMII_CHANNEL || 'dnd' } : null,
     paystackKey: env.PAYSTACK_SECRET_KEY || '',
+    apns: readApns(env),
+    fcm: readFcm(env),
     corsOrigins: list(env.CORS_ORIGINS),
     supportEmail: env.SUPPORT_EMAIL || '',
     appDir: env.APP_DIR || fileURLToPath(new URL('../../mobile/dist', import.meta.url)),
@@ -36,5 +39,5 @@ export interface Config {
   production: boolean; port: number; publicUrl: string; databaseUrl: string; databaseSsl: boolean; dataDir: string; demo: boolean;
   adminPhones: string[]; reviewLogins: Record<string, string>; feePercent: number;
   termii: { key: string; base: string; sender: string; channel: string } | null;
-  paystackKey: string; corsOrigins: string[]; supportEmail: string; webDir: string; appDir: string; logCodes: boolean;
+  apns: Apns | null; fcm: Fcm | null; paystackKey: string; corsOrigins: string[]; supportEmail: string; webDir: string; appDir: string; logCodes: boolean;
 }

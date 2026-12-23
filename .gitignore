@@ -19,3 +19,16 @@ google-services.json
 GoogleService-Info.plist
 service-account*.json
 e2e/out/
+# Xcode and Android Studio
+xcuserdata/
+DerivedData/
+*.ipa
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+*.keystore
+*.apk
+*.aab

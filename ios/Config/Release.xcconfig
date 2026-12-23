@@ -1,0 +1,5 @@
+#include "Shared.xcconfig"
+// The live server, used for TestFlight and the App Store. It must start with https.
+HOOFIX_SERVER = https:/$()/hoofix.example.com
+// Lets the app receive notifications. It needs a paid Apple Developer account.
+CODE_SIGN_ENTITLEMENTS = Config/Release.entitlements

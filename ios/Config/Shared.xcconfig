@@ -1,0 +1,7 @@
+// Settings shared by every build. The server address is in Debug.xcconfig and Release.xcconfig.
+PRODUCT_BUNDLE_IDENTIFIER = com.hoofix.app
+MARKETING_VERSION = 1.0.0
+// Raise this by one for every upload to the App Store.
+CURRENT_PROJECT_VERSION = 1
+// Your Apple team ID, 10 letters and numbers. Xcode can also fill it in under Signing & Capabilities.
+DEVELOPMENT_TEAM =

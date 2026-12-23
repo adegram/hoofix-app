@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import type { Config } from './config.ts';
 import { km, type Db } from './db.ts';
+import { Push, isPushToken } from './push.ts';
 import { notify, sendCode, type Ctx } from './services.ts';
 import { Oops, bad, catalog, digits, isUuid, missing, money, phone, point, sha, str, token, trade, uuid, first } from './util.ts';
 import * as J from './jobs.ts';
@@ -20,7 +21,9 @@ declare module 'fastify' { interface FastifyRequest { user: J.User; tokenHash: s
 export async function buildApp(c: Config, db: Db, quiet = false) {
   const app = Fastify({ logger: quiet ? false : { level: 'info', redact: ['req.headers.authorization'] }, trustProxy: c.production ? (_addr: string, hop: number) => hop < Number(process.env.TRUST_PROXY_HOPS || 1) : false, bodyLimit: 200_000 });
   const io = new Server(app.server, { path: '/api/live', cors: { origin: c.corsOrigins.length ? c.corsOrigins : !c.production }, maxHttpBufferSize: 10_000 });
-  const x: Ctx = { c, db, log: app.log, emit: (u, e, d) => { io.to(u).emit(e, d); }, after: () => {} };
+  const push = new Push(c);
+  app.addHook('onClose', async () => push.close());
+  const x: Ctx = { c, db, push, log: app.log, emit: (u, e, d) => { io.to(u).emit(e, d); }, after: () => {} };
   if (c.demo) x.after = demoHooks(x);
 
   const bearer = (r: { headers: { authorization?: string } }) => r.headers.authorization?.replace(/^Bearer /, '');
@@ -161,7 +164,7 @@ export async function buildApp(c: Config, db: Db, quiet = false) {
       io.in(id).disconnectSockets(true);
       return { ok: true };
     });
-    r.post('/api/me/push', async (q) => { const t = str(B(q).token, 'a device token', 10, 200); if (!/^Expo(nent)?PushToken\[/.test(t)) throw bad('That device token isn’t valid.'); await db.q('insert into push_tokens values ($1,$2) on conflict (token) do update set user_id = excluded.user_id', [t, q.user.id]); return { ok: true }; });
+    r.post('/api/me/push', async (q) => { const t = str(B(q).token, 'a device token', 10, 520); if (!isPushToken(t)) throw bad('That device token isn’t valid.'); await db.q('insert into push_tokens values ($1,$2) on conflict (token) do update set user_id = excluded.user_id', [t, q.user.id]); return { ok: true }; });
 
     r.put('/api/me/location', async (q) => {
       const at = point(B(q).lat, B(q).lng);
