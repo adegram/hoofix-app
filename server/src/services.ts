@@ -1,10 +1,11 @@
 import type { Config } from './config.ts';
 import type { Db } from './db.ts';
+import type { Push } from './push.ts';
 import { Oops } from './util.ts';
 
 /** Everything a route needs. `emit` is replaced by the real socket hub once the server is up. */
 export interface Ctx {
-  c: Config; db: Db; log: { info(o: any, m?: string): void; error(o: any, m?: string): void };
+  c: Config; db: Db; push: Push; log: { info(o: any, m?: string): void; error(o: any, m?: string): void };
   emit(userId: string, event: string, data: unknown): void;
   after(event: 'job' | 'offer' | 'arrived' | 'working' | 'accepted' | 'finished' | 'cash' | 'submitted', id: string): void;
 }
@@ -23,14 +24,27 @@ export async function sendCode(x: Ctx, to: string, code: string) {
 export async function notify(x: Ctx, userId: string, title: string, body: string, data: Record<string, string>) {
   try {
     const rows = await x.db.q<{ token: string }>('select token from push_tokens where user_id = $1', [userId]);
-    if (!rows.length) return;
-    const r = await fetch('https://exp.host/--/api/v2/push/send', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify(rows.map((t) => ({ to: t.token, title, body, data, sound: 'default', channelId: 'jobs', priority: 'high' }))),
-    });
-    const out: any = await r.json().catch(() => null);
-    for (const [i, d] of (out?.data ?? []).entries()) if (d.details?.error === 'DeviceNotRegistered') await x.db.q('delete from push_tokens where token = $1', [rows[i].token]);
+    const gone = (token: string) => x.db.q('delete from push_tokens where token = $1', [token]);
+    const old = rows.filter((r) => r.token.startsWith('Expo'));
+    await Promise.all([
+      ...rows.filter((r) => !old.includes(r)).map(async ({ token }) => {
+        const out = await x.push.send(token, { title, body, data });
+        if (out === 'gone') await gone(token);
+        else if (typeof out === 'object') x.log.error({ err: out.failed }, 'push failed');
+      }),
+      old.length ? toExpo(old.map((r) => r.token), { title, body, data }, gone) : null,
+    ]);
   } catch (e: any) { x.log.error({ err: e.message }, 'push failed'); }
+}
+
+/** The first Hoofix app got its notifications through Expo. Phones that still have it keep working. */
+async function toExpo(tokens: string[], note: { title: string; body: string; data: Record<string, string> }, gone: (token: string) => Promise<unknown>) {
+  const r = await fetch('https://exp.host/--/api/v2/push/send', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify(tokens.map((to) => ({ to, ...note, sound: 'default', channelId: 'jobs', priority: 'high' }))),
+  });
+  const out: any = await r.json().catch(() => null);
+  for (const [i, d] of (out?.data ?? []).entries()) if (d.details?.error === 'DeviceNotRegistered') await gone(tokens[i]);
 }
 
 export async function paystack(x: Ctx, path: string, body?: unknown): Promise<any> {

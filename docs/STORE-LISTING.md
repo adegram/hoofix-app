@@ -28,7 +28,7 @@
 
 **Support page:** `/support`  **Privacy policy:** `/privacy`  **Account deletion:** `/delete-account`
 
-**Icons:** `mobile/assets/icon.png` (1024) and `docs/store/play-icon-512.png` (512). Google also asks for a 1024 × 500 banner.
+**Icons:** `ios/Hoofix/Assets.xcassets/AppIcon.appiconset/icon.png` (1024) and `docs/store/play-icon-512.png` (512). Google also asks for a 1024 × 500 banner.
 
 ## Privacy answers
 
@@ -42,7 +42,7 @@ Nothing is used for tracking or advertising, and nothing is sold. Everything is 
 | Photos, ID photo | Profile, job, safety check | Profile and job photos: other users. ID: the Hoofix team only |
 | Messages, ratings, reports | Chat, trust, safety | The other person; ratings are public |
 | Payment and bank details | Paying and being paid | Paystack takes card details; Hoofix never sees them |
-| Notification token | Notifications | Expo, Apple, Google |
+| Notification token | Notifications | Apple, Google |
 
 Data is encrypted while it travels. People can delete their account in the app or on the website.
 

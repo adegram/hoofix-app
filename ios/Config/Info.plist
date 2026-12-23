@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>HoofixServer</key><string>$(HOOFIX_SERVER)</string>
+	<key>ITSAppUsesNonExemptEncryption</key><false/>
+	<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+	<key>NSCameraUsageDescription</key><string>Take photos of the job, your work or your ID.</string>
+	<key>NSLocationWhenInUseUsageDescription</key><string>Hoofix uses your location to show Fixers and jobs near you, and to show clients when their Fixer will arrive.</string>
+	<key>UIAppFonts</key>
+	<array><string>Onest_400Regular.ttf</string><string>Onest_500Medium.ttf</string><string>Onest_600SemiBold.ttf</string><string>Onest_700Bold.ttf</string><string>Onest_800ExtraBold.ttf</string></array>
+	<key>UILaunchScreen</key><dict><key>UIColorName</key><string>Plum</string><key>UIImageName</key><string>Splash</string></dict>
+	<key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+	<key>UIUserInterfaceStyle</key><string>Light</string>
+</dict>
+</plist>
